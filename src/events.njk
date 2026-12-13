@@ -9,7 +9,7 @@ keywords: "Lorenzo Orsenigo events, concerts, performances, artistic events, upc
     <h1>Events</h1>
     <section class="events-section">
         <h2>Upcoming</h2>
-        <div class="events-grid">
+        <div class="events-grid" id="events-upcoming">
             {% set now = "now" | dateFilter %}
             {% set upcomingEvents = events | sortByDate("asc") %}
             {% for event in upcomingEvents %}
@@ -47,7 +47,7 @@ keywords: "Lorenzo Orsenigo events, concerts, performances, artistic events, upc
             {# First 10 visible, then "See more" / "See less" add or remove 5 at a time #}
             {% set pastInitialCount = 10 %}
             {% set pastStepCount = 5 %}
-            <div class="events-grid" data-show-more data-initial="{{ pastInitialCount }}" data-step="{{ pastStepCount }}">
+            <div class="events-grid" id="events-past" data-show-more data-initial="{{ pastInitialCount }}" data-step="{{ pastStepCount }}">
                 {% set pastEvents = events | pastOnly | sortByDate("desc") %}
                 {% for event in pastEvents %}
                         <article class="event-card event-card-past" data-show-more-item{% if loop.index > pastInitialCount %} hidden{% endif %}>
@@ -75,6 +75,36 @@ keywords: "Lorenzo Orsenigo events, concerts, performances, artistic events, upc
                 </div>
             </section>
         </div>
+        <script>
+  (function () {
+    var up = document.getElementById('events-upcoming');
+    var past = document.getElementById('events-past');
+    if (!up || !past) return;
+
+    var now = new Date();
+    function when(card) {
+      var t = card.querySelector('time[datetime]');
+      return t ? new Date(t.getAttribute('datetime')) : null;
+    }
+
+    var stale = Array.prototype.filter.call(up.querySelectorAll('.event-card'), function (card) {
+      var d = when(card);
+      return d && !isNaN(d) && d < now;
+    });
+
+    stale.sort(function (a, b) { return when(b) - when(a); }); // newest first
+
+    for (var i = stale.length - 1; i >= 0; i--) {
+      var card = stale[i];
+      card.classList.add('event-card-past');
+      card.setAttribute('data-show-more-item', '');
+      card.hidden = false;
+      var tickets = card.querySelector('.event-link-tickets');
+      if (tickets) tickets.remove();
+      past.insertBefore(card, past.firstChild);
+    }
+  })();
+</script>
         {% include "components/show-more.njk" %}
         <style>
             .events-container {
