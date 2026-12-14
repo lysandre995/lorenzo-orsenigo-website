@@ -77,6 +77,31 @@
 <div class="news-item">
   <div class="news-image">
     
+      <img src="/assets/img/Research_Lorenzo_.jpg" alt="Review on Percorsi Musicali: Resonances:Feedback" loading="lazy">
+    
+  </div>
+  <div class="news-content">
+    
+      <time class="news-date" datetime="2026-12-14">14-12-2026</time>
+    
+    <h3 class="news-item-title">Review on Percorsi Musicali: Resonances:Feedback</h3>
+    
+      <div class="news-text"><p>&quot;Resonances:Feedback è un attestato discografico di valore nel campo percussivo e documenta un fermento applicativo che si fa sempre più importante nella composizione (Ettore Garzia).&quot;</p>
+</div>
+    
+    
+      <a href="https://www.percorsimusicali.eu/2026/12/14/sul-feedback-percussivo-il-nuovo-lavoro-di-lorenzo-orsenigo/" class="news-link" target="_blank" rel="noopener noreferrer">Read the review →</a>
+    
+  </div>
+</div>
+
+    </article>
+    
+    <article class="news-list-item" data-show-more-item>
+      
+<div class="news-item">
+  <div class="news-image">
+    
       <img src="/assets/img/cd-COVER.jpg" alt="Resonances: Feedback" loading="lazy">
     
   </div>
@@ -120,6 +145,127 @@ Benedikt Alphart, Producer &amp; Sound Engineer</p>
     
   </div>
 </div>
+
+<style>
+  .news-text {
+    position: relative;
+    overflow: hidden;
+  }
+  .news-text.is-clamped::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 2.5em;
+    background: linear-gradient(to bottom, transparent, var(--color-bg, #1a1a1a));
+    pointer-events: none;
+  }
+  .news-text.is-clamped,
+  .news-text:has(+ .news-more-btn:not([hidden])) {
+    margin-bottom: 0;
+  }
+
+  /* squared frame, on its own line, aligned right */
+  .news-more-btn {
+    display: block;
+    width: fit-content;
+    margin: .6rem 0 1rem auto;
+    background: none;
+    border: 1px solid #fff;
+    border-radius: 0;
+    padding: 0.45rem 1rem;
+    font: inherit;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .news-more-btn[hidden] {
+    display: none;
+  }
+  .news-more-btn:hover {
+    background: #fff;
+    color: #1a1a1a;
+  }
+</style>
+<script>
+  (function () {
+    var FALLBACK = 320;        // px of text allowed when the image sits above the text (mobile)
+    var MIN_HIDDEN_LINES = 2;  // clamp only if at least this many lines would be hidden
+
+    document.querySelectorAll('.news-item').forEach(function (item) {
+      var img = item.querySelector('.news-image img');
+      var content = item.querySelector('.news-content');
+      var text = item.querySelector('.news-text');
+      if (!content || !text) return;
+
+      var expanded = false;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'news-more-btn';
+      btn.textContent = 'See more';
+      btn.setAttribute('aria-expanded', 'false');
+      btn.hidden = true;
+      text.insertAdjacentElement('afterend', btn);
+
+      btn.addEventListener('click', function () {
+        expanded = !expanded;
+        btn.textContent = expanded ? 'See less' : 'See more';
+        btn.setAttribute('aria-expanded', String(expanded));
+        update();
+      });
+
+      function update() {
+        if (item.offsetParent === null) return;
+        if (img && img.offsetHeight === 0) return;
+
+        // reset
+        text.classList.remove('is-clamped');
+        text.style.maxHeight = '0px';
+        btn.hidden = true;
+
+        // column height without any text and without the button
+        var overhead = content.offsetHeight;
+        var stacked = img &&
+          img.getBoundingClientRect().bottom <= content.getBoundingClientRect().top + 1;
+        var available = (!img || stacked) ? FALLBACK : img.offsetHeight - overhead;
+
+        text.style.maxHeight = '';
+        var full = text.scrollHeight;
+
+        // 1) fits beside the picture: no clamp, no button
+        if (full <= available + 1) return;
+
+        // 2) too long: reserve room for the button, then snap to whole lines
+        btn.hidden = false;
+        var cs = getComputedStyle(btn);
+        var btnH = btn.offsetHeight + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom);
+        var lh = parseFloat(getComputedStyle(text).lineHeight) || 24;
+        var target = Math.max(Math.floor((available - btnH) / lh) * lh, lh * 3);
+
+        // 3) would hide too little: show everything, no button
+        if (full - target < MIN_HIDDEN_LINES * lh) {
+          btn.hidden = true;
+          return;
+        }
+
+        if (!expanded) {
+          text.style.maxHeight = target + 'px';
+          text.classList.add('is-clamped');
+        }
+      }
+
+      if (img && 'ResizeObserver' in window) {
+        new ResizeObserver(update).observe(img);
+      } else {
+        window.addEventListener('resize', update);
+        if (img) img.addEventListener('load', update);
+      }
+      update();
+    });
+  })();
+</script>
 
 
 <script>
@@ -196,6 +342,7 @@ Benedikt Alphart, Producer &amp; Sound Engineer</p>
   .news-list-item .news-item {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   }
+  
   @media (max-width: 768px) {
     .news-page {
       padding: 1rem;
