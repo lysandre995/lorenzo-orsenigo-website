@@ -20,7 +20,6 @@ description: "News from Lorenzo Orsenigo – releases, projects and announcement
     {% endfor %}
   </div>
 </div>
-
 <script>
   (function () {
     var FALLBACK = 320; // px, used when the image sits above the text (mobile)
@@ -103,6 +102,31 @@ description: "News from Lorenzo Orsenigo – releases, projects and announcement
   .news-list-item .news-item {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   }
+
+  /* text clamp */
+  .news-text {
+    position: relative;
+    overflow: hidden;
+  }
+  .news-text.is-clamped::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 3em;
+    background: linear-gradient(to bottom, transparent, var(--color-bg, #1a1a1a));
+    pointer-events: none;
+  }
+  .news-more-btn {
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: .5rem 0;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+    color: inherit;
+  }
+
   @media (max-width: 768px) {
     .news-page {
       padding: 1rem;
@@ -112,28 +136,6 @@ description: "News from Lorenzo Orsenigo – releases, projects and announcement
     }
     .news-list-item .news-item {
       grid-template-columns: 1fr;
-    }
-    .news-text {
-    position: relative;
-    overflow: hidden;
-    }
-    .news-text.is-clamped::after {
-      content: "";
-      position: absolute;
-      left: 0; right: 0; bottom: 0;
-      height: 3em;
-      background: linear-gradient(to bottom, transparent, var(--color-bg, #1a1a1a));
-      pointer-events: none;
-    }
-    .news-more-btn {
-      background: none;
-      border: 0;
-      padding: 0;
-      margin: .5rem 0;
-      font: inherit;
-      text-decoration: underline;
-      cursor: pointer;
-      color: inherit;
     }
   }
 </style>
