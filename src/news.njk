@@ -21,6 +21,69 @@ description: "News from Lorenzo Orsenigo – releases, projects and announcement
   </div>
 </div>
 
+<script>
+  (function () {
+    var FALLBACK = 320; // px, used when the image sits above the text (mobile)
+    var MIN = 120;
+
+    document.querySelectorAll('.news-item').forEach(function (item) {
+      var img = item.querySelector('.news-image img');
+      var content = item.querySelector('.news-content');
+      var text = item.querySelector('.news-text');
+      if (!content || !text) return;
+
+      var expanded = false;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'news-more-btn';
+      btn.textContent = 'See more';
+      btn.setAttribute('aria-expanded', 'false');
+      btn.hidden = true;
+      text.insertAdjacentElement('afterend', btn);
+
+      btn.addEventListener('click', function () {
+        expanded = !expanded;
+        btn.textContent = expanded ? 'See less' : 'See more';
+        btn.setAttribute('aria-expanded', String(expanded));
+        update();
+      });
+
+      function update() {
+        if (item.offsetParent === null) return;      // hidden by the list's "See more"
+        if (img && img.offsetHeight === 0) return;   // image not laid out yet
+
+        text.classList.remove('is-clamped');
+        text.style.maxHeight = '0px';
+        btn.hidden = false;
+
+        var overhead = content.offsetHeight;
+        var stacked = img &&
+          img.getBoundingClientRect().bottom <= content.getBoundingClientRect().top + 1;
+        var target = (!img || stacked) ? FALLBACK : img.offsetHeight - overhead;
+        target = Math.max(target, MIN);
+
+        text.style.maxHeight = '';
+        if (text.scrollHeight <= target + 1) {
+          btn.hidden = true;
+          return;
+        }
+        if (!expanded) {
+          text.style.maxHeight = target + 'px';
+          text.classList.add('is-clamped');
+        }
+      }
+
+      if (img && 'ResizeObserver' in window) {
+        new ResizeObserver(update).observe(img);
+      } else {
+        window.addEventListener('resize', update);
+        if (img) img.addEventListener('load', update);
+      }
+      update();
+    });
+  })();
+</script>
+
 {% include "components/show-more.njk" %}
 
 <style>
@@ -49,6 +112,28 @@ description: "News from Lorenzo Orsenigo – releases, projects and announcement
     }
     .news-list-item .news-item {
       grid-template-columns: 1fr;
+    }
+    .news-text {
+    position: relative;
+    overflow: hidden;
+    }
+    .news-text.is-clamped::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 3em;
+      background: linear-gradient(to bottom, transparent, var(--color-bg, #1a1a1a));
+      pointer-events: none;
+    }
+    .news-more-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      margin: .5rem 0;
+      font: inherit;
+      text-decoration: underline;
+      cursor: pointer;
+      color: inherit;
     }
   }
 </style>
