@@ -403,7 +403,7 @@
         "date": "2027-01-28T18:00",
         "location": "Ursulinenhof, 4th floor, Kowanz exhibition",
         "eventUrl": "",
-        "description": "Solo Concert and CD Release - Music by M. Ciciliani, H. Kerschbaumer, S. Stevanovic, A. Kobzar, W. Olencki, J. Pranulytė",
+        "description": "Solo Concert and CD Release - Music by M. Ciciliani, S. Stevanovic, A. Kobzar, W. Olencki, J. Pranulytė",
         "coverUrl": "https://raw.githubusercontent.com/lorenzoorsenigo/lorenzo-orsenigo-website-data/refs/heads/main/img/Research_Lorenzo_.jpg"
     },
     {
@@ -414,5 +414,14 @@
         "eventUrl": "",
         "description": "Astrid Rieder in dialogue with the Linz-based performer and percussionist Lorenzo Orsenigo.",
         "coverUrl": "https://www.astrid-rieder.com/uploads/w60VDTix/767x0_2560x0/Astrid_Rieder_do_trans-Art_124_WEB__msi___jpg.webp"
+    },
+    {
+        "id": 46,
+        "name": "Opening Performance",
+        "date": "2027-02-22T19:00",
+        "location": "Die Kunstschaffenden, Linz (AUT)",
+        "eventUrl": "",
+        "description": "Opening Performance for the exhibition SPAGAT. From the Die Kunstschaffenden's website: \"Im Mittelpunkt stehen Skizzen, Entwürfe, Notizen und Zeichnungen – also Einblicke in den künstlerischen Prozess zwischen erster Idee und fertigem Werk. Gesucht sind Arbeiten, die zeigen, wie Kunst entsteht und was im Entstehungsprozess alles seinen eigenen Ausdruck finden kann.\"",
+        "coverUrl": "src/assets/img/cd-COVER.jpg"
     }
 ]
