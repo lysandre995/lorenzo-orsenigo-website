@@ -422,6 +422,6 @@
         "location": "Die Kunstschaffenden, Linz (AUT)",
         "eventUrl": "",
         "description": "Opening Performance for the exhibition SPAGAT. From the Die Kunstschaffenden's website: \"Im Mittelpunkt stehen Skizzen, Entwürfe, Notizen und Zeichnungen – also Einblicke in den künstlerischen Prozess zwischen erster Idee und fertigem Werk. Gesucht sind Arbeiten, die zeigen, wie Kunst entsteht und was im Entstehungsprozess alles seinen eigenen Ausdruck finden kann.\"",
-        "coverUrl": "src/assets/img/cd-COVER.jpg"
+        "coverUrl": "https://raw.githubusercontent.com/lysandre995/lorenzo-orsenigo-website/refs/heads/main/src/assets/img/cd-COVER.jpg"
     }
 ]
